@@ -28,7 +28,19 @@ def bubble_sort(lst):
     - Add meaningful comments.
 
     """
-    pass
+    lstCopy = lst.copy()  # Create a copy of the original list to avoid modifying it
+    n = len(lstCopy)  # Get the length of the list
+    swap = False  # Initialize a flag to track if any swaps were made
+    for i in range(n):  # Iterate through the list n times
+        swap = False  # Reset the swap flag for each iteration
+        for j in range(0, n - i - 1):  # Last i elements are already sorted
+            if lstCopy[j] > lstCopy[j + 1]:  # Compare adjacent elements
+                # Swap if they are in the wrong order
+                lstCopy[j], lstCopy[j + 1] = lstCopy[j + 1], lstCopy[j]
+                swap = True  # Set the swap flag to True
+        if not swap:  # If no swaps were made, the list is sorted
+            break
+    return lstCopy  # Return the sorted list
 
 
 def merge_sort(lst):
@@ -45,7 +57,12 @@ def merge_sort(lst):
     - Add meaningful comments.
 
     """
-    pass
+    if len(lst) <= 1:
+        return lst # Base case: a list of length 0 or 1 is already sorted
+    mid = len(lst) // 2 # Find the midpoint of the list
+    left = merge_sort(lst[:mid]) # Recursively sort the left half
+    right = merge_sort(lst[mid:]) # Recursively sort the right half
+    return merge(left, right)
 
 
 def merge(left, right):
@@ -60,8 +77,19 @@ def merge(left, right):
     - Return the merged sorted list.
     - Add meaningful comments.
     """
-    pass
-
+    result = []
+    i = j = 0
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            result.append(left[i])
+            i += 1
+        else:
+            result.append(right[j])
+            j += 1
+    # Append any remaining elements from left or right
+    result.extend(left[i:])
+    result.extend(right[j:])
+    return result
 
 def main():
     print("=== UNIT 7: SORTING ALGORITHMS ===")
@@ -78,7 +106,11 @@ def main():
     # 5. Clearly label and display all results.
 
     print("\n=== DATASET #1 ===")
-    print("TODO: Create an unsorted dataset and test both sorting algorithms.")
+    dataset1 = [64, 34, 25, 12, 22, 11, 90, 81]
+    print(f"Original list: {dataset1}")
+    print(f"Bubble Sort: {bubble_sort(dataset1)}")
+    print(f"Merge Sort: {merge_sort(dataset1)}")
+    print(f"Results match: {bubble_sort(dataset1) == merge_sort(dataset1)}")
 
     # ===============================
     # TODO (Student): DATASET #2
@@ -92,6 +124,11 @@ def main():
 
     print("\n=== DATASET #2 ===")
     print("TODO: Create a second dataset and compare sorting results.")
+    dataset2 = [5, 2, 8, 1, 9, 3]
+    print(f"Original list: {dataset2}")
+    print(f"Bubble Sort: {bubble_sort(dataset2)}")
+    print(f"Merge Sort: {merge_sort(dataset2)}")
+    print(f"Results match: {bubble_sort(dataset2) == merge_sort(dataset2)}")
 
     # ===============================
     # TODO (Student): EDGE CASES
@@ -110,7 +147,20 @@ def main():
 
     print("\n=== EDGE CASE TESTS ===")
     print("TODO: Demonstrate and explain edge cases.")
+    empty_list = []
+    print(f"Empty list: {empty_list}")
+    print(f"Bubble Sort: {bubble_sort(empty_list)}")
+    print(f"Merge Sort: {merge_sort(empty_list)}")
 
+    sorted_list = [1, 2, 3, 4, 5]
+    print(f"Already sorted list: {sorted_list}")
+    print(f"Bubble Sort: {bubble_sort(sorted_list)}")
+    print(f"Merge Sort: {merge_sort(sorted_list)}")
+
+    reverse_sorted_list = [5, 4, 3, 2, 1]
+    print(f"Reverse-sorted list: {reverse_sorted_list}")
+    print(f"Bubble Sort: {bubble_sort(reverse_sorted_list)}")
+    print(f"Merge Sort: {merge_sort(reverse_sorted_list)}")
 
 
 
