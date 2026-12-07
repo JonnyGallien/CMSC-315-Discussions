@@ -33,7 +33,23 @@ def bfs(graph, start):
     - How BFS differs from depth-first traversal.
     """
 
-    pass
+    visited = set() # Set to keep track of visited nodes, ensuring each node is processed only once
+    queue = deque([start]) # BFS uses a queue to explore nodes level by level, ensuring that all neighbors of a node are visited before moving deeper into the graph.
+    traversal_order = [] # List to keep track of the order in which nodes are visited
+
+    while queue:
+        current = queue.popleft()
+        if current not in visited:
+            visited.add(current)
+            traversal_order.append(current)
+
+            # Add unvisited neighbors to the queue
+            for neighbor in graph.get(current, []):
+                if neighbor not in visited:
+                    queue.append(neighbor)
+
+    return traversal_order
+# BFS differs from depth-first traversal in that it explores all neighbors of a node before moving on to the next level, while depth-first traversal goes as deep as possible along one branch before backtracking.
 
 
 def main():
@@ -51,7 +67,18 @@ def main():
     # 5. Use comments to explain what the nodes and edges represent.
 
     print("\n=== GRAPH STRUCTURE ===")
-    print("TODO: Create and display a graph.")
+    graph = {
+        'A': ['B', 'C'],
+        'B': ['A', 'D', 'E'],
+        'C': ['A', 'F'],
+        'D': ['B'],
+        'E': ['B', 'F'],
+        'F': ['C', 'E']
+    }
+    for node, neighbors in graph.items():
+        print(f"{node}: {neighbors} # Node {node} is connected to {neighbors}")
+        # The nodes represent points or locations in the graph, and the edges are the connections or paths between them.
+
 
     # ===============================
     # TODO (Student): BFS TRAVERSAL
@@ -64,9 +91,15 @@ def main():
     # 4. Use comments to explain how BFS visits nodes level by level.
     # 5. Add at least one additional node or edge
     #    and demonstrate the updated traversal.
-
     print("\n=== BFS TRAVERSAL ===")
-    print("TODO: Perform and explain BFS traversal.")
+    start_node = 'A'
+    traversal_order = bfs(graph, start_node)
+    print(f"\nBFS traversal starting from node {start_node}: {traversal_order}")
+    # BFS visits nodes level by level, exploring all neighbors of the current node before moving to the next level of nodes.
+    graph['G'] = ['E']  # Adding a new node G connected to E
+    graph['E'].append('G') # Adding the connection from E to G
+    updated_traversal_order = bfs(graph, start_node)
+    print(f"Updated BFS traversal after adding node G: {updated_traversal_order}")
 
     # ===============================
     # TODO (Student): EDGE CASES
@@ -83,10 +116,25 @@ def main():
     #
     # Explain what happens in each case.
 
+
     print("\n=== EDGE CASE TESTS ===")
-    print("TODO: Demonstrate and explain edge cases.")
 
+    # Edge case 1: Start from a different node
+    start_node = 'D'
+    traversal_order = bfs(graph, start_node)
+    print(f"\nBFS traversal starting from node {start_node}: {traversal_order}")
+    # Starting from node D, BFS visits D first, then its neighbor B, and then the neighbors of B, and so on until all reachable nodes are visited.
 
+    # Edge case 2: Disconnected graph
+    disconnected_graph = {
+        'A': ['B'],
+        'B': ['A'],
+        'C': ['D'],
+        'D': ['C']
+    }
+    traversal_order = bfs(disconnected_graph, 'A')
+    print(f"\nBFS traversal in disconnected graph: {traversal_order}")
+    # BFS only visits nodes connected to the starting node, and C and D are disconnected from A and B, so they are not included in the traversal
 
 if __name__ == "__main__":
     main()
